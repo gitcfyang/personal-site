@@ -1,498 +1,134 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yang Chengfeng</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Chengfeng Yang</title>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --black: #0d0d0d;
-  --gray-1: #3a3a3a;
-  --gray-2: #767676;
-  --gray-3: #b8b8b8;
-  --gray-4: #e2e2e2;
-  --gray-5: #f5f5f5;
-  --white: #ffffff;
-  --page-max: 720px;
-  --mono: 'IBM Plex Mono', monospace;
-  --serif: 'IBM Plex Serif', serif;
-  --serif-cn: 'Noto Serif SC', serif;
-}
-
-html { font-size: 16px; }
-
 body {
-  background: var(--white);
-  color: var(--black);
-  font-family: var(--mono);
-  -webkit-font-smoothing: antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  max-width: 880px;
+  margin: 60px auto;
+  line-height: 1.7;
+  color: #222;
 }
-
-/* ── lang toggle ── */
-.lang-bar {
-  position: fixed;
-  top: 28px;
-  right: 32px;
-  z-index: 99;
-  display: flex;
-  border: 1px solid var(--black);
+h1 { font-size: 34px; margin-bottom: 10px; }
+h2 { margin-top: 50px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+.project { margin-bottom: 40px; }
+.tech { 
+  background: #f4f4f4; 
+  padding: 4px 8px; 
+  margin: 3px; 
+  border-radius: 6px; 
+  font-size: 13px; 
+  display: inline-block; 
 }
-.lb {
-  padding: 5px 13px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--gray-2);
-  transition: background .1s, color .1s;
-}
-.lb.on { background: var(--black); color: var(--white); }
-
-/* ── page ── */
-.wrap {
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 80px 32px 80px;
-}
-
-/* ── masthead ── */
-.masthead {
-  border-bottom: 2px solid var(--black);
-  padding-bottom: 28px;
-  margin-bottom: 40px;
-}
-.name-en {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 5.5vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--black);
-}
-.name-cn {
-  font-family: var(--serif-cn);
-  font-size: 1.1rem;
-  font-weight: 300;
-  color: var(--gray-2);
-  margin-top: 6px;
-  letter-spacing: 0.12em;
-}
-.meta-line {
-  margin-top: 14px;
-  font-size: 11.5px;
-  color: var(--gray-2);
-  letter-spacing: 0.06em;
-}
-.meta-line span { color: var(--black); }
-
-/* ── intro ── */
-.intro {
-  margin-bottom: 48px;
-}
-.intro-text {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  line-height: 1.9;
-  color: var(--gray-1);
-  max-width: 640px;
-}
-.intro-text em {
-  font-style: italic;
-  color: var(--black);
-}
-.intro-text-cn {
-  font-family: var(--serif-cn);
-  font-size: 1rem;
-  font-weight: 300;
-  line-height: 2.1;
-  color: var(--gray-1);
-  max-width: 640px;
-}
-.intro-text-cn em {
-  font-style: normal;
-  font-weight: 400;
-  color: var(--black);
-}
-
-/* ── links ── */
-.links-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  margin-top: 28px;
-  border: 1px solid var(--gray-4);
-  width: fit-content;
-}
-.lk {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 20px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  color: var(--gray-1);
-  text-decoration: none;
-  border-right: 1px solid var(--gray-4);
-  transition: background .12s, color .12s;
-}
-.lk:last-child { border-right: none; }
-.lk:hover { background: var(--black); color: var(--white); }
-.lk svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; flex-shrink: 0; }
-.lk svg.filled { fill: currentColor; stroke: none; }
-
-/* ── section ── */
-.section { margin-bottom: 52px; }
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 28px;
-}
-.sec-num {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--gray-3);
-  letter-spacing: 0.12em;
-}
-.sec-title {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--black);
-  border-bottom: 1px solid var(--black);
-  padding-bottom: 2px;
-}
-
-/* ── projects ── */
-.project {
-  padding: 28px 0;
-  border-top: 1px solid var(--gray-4);
-}
-.project:last-child { border-bottom: 1px solid var(--gray-4); }
-
-.proj-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-.proj-title {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--black);
-  line-height: 1.3;
-}
-.proj-title-cn {
-  font-family: var(--serif-cn);
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--black);
-}
-.proj-dof {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--gray-3);
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.proj-lead {
-  font-family: var(--serif);
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--gray-2);
-  margin-bottom: 12px;
-  line-height: 1.6;
-}
-.proj-lead-cn {
-  font-family: var(--serif-cn);
-  font-size: 0.88rem;
-  font-weight: 300;
-  color: var(--gray-2);
-  margin-bottom: 12px;
-  line-height: 1.8;
-}
-.proj-body {
-  font-size: 13px;
-  line-height: 1.95;
-  color: var(--gray-1);
-  margin-bottom: 14px;
-}
-.proj-body-cn {
-  font-family: var(--serif-cn);
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 2.1;
-  color: var(--gray-1);
-  margin-bottom: 14px;
-}
-.proj-result {
-  font-size: 12px;
-  color: var(--gray-2);
-  letter-spacing: 0.02em;
-  margin-bottom: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--gray-4);
-  line-height: 1.8;
-}
-.proj-result-cn {
-  font-family: var(--serif-cn);
-  font-size: 12px;
-  font-weight: 300;
-  color: var(--gray-2);
-  margin-bottom: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--gray-4);
-  line-height: 2;
-}
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--gray-2);
-  border: 1px solid var(--gray-4);
-  padding: 2px 9px;
-  letter-spacing: 0.04em;
-}
-
-/* ── skills ── */
-.skills-table { width: 100%; border-collapse: collapse; }
-.skills-table td {
-  font-size: 12.5px;
-  color: var(--gray-1);
-  padding: 8px 0;
-  border-bottom: 1px solid var(--gray-5);
-  vertical-align: top;
-  line-height: 1.6;
-}
-.skills-table td:first-child {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gray-3);
-  width: 110px;
-  padding-right: 16px;
-}
-
-/* ── footer ── */
-.foot {
-  margin-top: 60px;
-  padding-top: 20px;
-  border-top: 1px solid var(--gray-4);
-  font-size: 11px;
-  color: var(--gray-3);
-  letter-spacing: 0.06em;
-  display: flex;
-  justify-content: space-between;
-}
-
-/* ── i18n ── */
-.zh, .en { display: none; }
-body.is-zh .zh { display: revert; }
-body.is-en .en { display: revert; }
-
-/* ── mobile ── */
-@media (max-width: 520px) {
-  .wrap { padding: 72px 20px 60px; }
-  .lang-bar { top: 18px; right: 18px; }
-  .links-row { flex-direction: column; width: 100%; }
-  .lk { border-right: none; border-bottom: 1px solid var(--gray-4); }
-  .lk:last-child { border-bottom: none; }
-  .proj-header { flex-direction: column; gap: 4px; }
-  .skills-table td:first-child { width: 90px; }
-}
+.subtle { color: #666; }
+a { color: #0366d6; text-decoration: none; }
 </style>
 </head>
-<body class="is-zh">
 
-<div class="lang-bar">
-  <button class="lb" onclick="setLang('zh')">中文</button>
-  <button class="lb" onclick="setLang('en')">EN</button>
+<body>
+
+<h1>Hi, I'm Chengfeng</h1>
+
+<p>
+I build embedded systems for robotics and vehicle simulation — 
+focusing on how real systems behave under constraints like limited compute, bandwidth, and latency.
+</p>
+
+<p class="subtle">
+Xidian University · Embedded / Control · Seeking Internship
+</p>
+
+
+<h2>Selected Work</h2>
+
+<div class="project">
+  <h3>🎮 Stewart Platform (6-DOF Motion System)</h3>
+  
+  <p>
+  Built a full pipeline from simulation input to real-world motion, 
+  connecting SimHub → ROS 2 → STM32 → actuators.
+  </p>
+
+  <p>
+    <span class="tech">STM32</span>
+    <span class="tech">CAN Bus</span>
+    <span class="tech">ROS 2</span>
+    <span class="tech">IK/FK</span>
+    <span class="tech">IMU</span>
+  </p>
+
+  <p>
+  To handle limited MCU performance and bus bandwidth, I combined high-frequency inverse kinematics 
+  with low-frequency forward validation and adaptive interpolation.
+  </p>
+
+  <p><b>Result:</b> Stable real-time motion with convincing acceleration feedback.</p>
 </div>
 
-<div class="wrap">
 
-  <!-- masthead -->
-  <div class="masthead">
-    <div class="name-en">Yang Chengfeng</div>
-    <div class="name-cn">杨乘风</div>
-    <div class="meta-line">
-      <span class="zh">西安电子科技大学 · 测控技术与仪器 · 大三</span>
-      <span class="en">Xidian University · Measurement and Control Technology and Instrument · Junior</span>
-      &nbsp;·&nbsp;
-      <span class="zh"><span>寻找嵌入式 / 控制方向实习</span></span>
-      <span class="en"><span>Seeking Embedded / Control Internship</span></span>
-    </div>
-  </div>
+<div class="project">
+  <h3>🐕 Quadruped Robot (12-DOF)</h3>
+  
+  <p>
+  Designed a quadruped system with both simulation and hardware in mind, 
+  using PyBullet for synchronized testing.
+  </p>
 
-  <!-- intro -->
-  <div class="intro">
-    <p class="intro-text-cn zh">
-      我做的事情大多<em>从一个具体的问题开始</em>——想感受赛车的力反馈，于是造了一套直驱模拟器；想理解运动平台的控制，于是从零搭了 Stewart；想让四条腿的机器稳定地走路，于是先在仿真里把步态调明白。<br><br>
-      我不太擅长纸上谈兵。我更习惯的方式是<em>把系统做出来，在约束里调通，再想清楚为什么</em>。目前专注于嵌入式系统与控制，希望在真实的工程环境中继续做这件事。
-    </p>
-    <p class="intro-text en">
-      Most of what I build <em>starts with a concrete problem</em> — I wanted to feel force feedback from a racing simulator, so I built a direct-drive system. I wanted to understand motion platform control, so I built a Stewart from scratch. I wanted a quadruped to walk stably, so I got the gait right in simulation first.<br><br>
-      I'm not great at theorizing in the abstract. My way is to <em>build the system, get it working under constraints, then understand why</em>. I'm focused on embedded systems and control, and looking to keep doing this in a real engineering environment.
-    </p>
+  <p>
+    <span class="tech">ESP32</span>
+    <span class="tech">PyBullet</span>
+    <span class="tech">Python</span>
+    <span class="tech">Gait Control</span>
+  </p>
 
-    <div class="links-row">
-      <a class="lk" href="https://github.com/gitcfyang" target="_blank">
-        <svg class="filled" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        GitHub
-      </a>
-      <a class="lk" href="https://gitcfyang.github.io" target="_blank">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        <span class="zh">工程笔记</span><span class="en">Blog</span>
-      </a>
-      <a class="lk" href="https://space.bilibili.com/440326957" target="_blank">
-        <svg class="filled" viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 01-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L8.44 3.919h7.32l1.32-1.267c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg>
-        Bilibili
-      </a>
-      <a class="lk" href="https://www.youtube.com/@la_estrella6535" target="_blank">
-      <svg class="filled" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.5 12 3.5 12 3.5s-7.6 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.6 9.4.6 9.4.6s7.6 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.5v-7l6.2 3.5-6.2 3.5z"/></svg>
-        YouTube
-      </a>
-      <a class="lk" href="mailto:yangchengfeng38@gmail.com">
-        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-        <span class="zh">邮件</span><span class="en">Email</span>
-      </a>
-    </div>
-  </div>
+  <p>
+  Built a layered control structure (hardware abstraction → communication → gait), 
+  with foot contact sensing for basic terrain adaptation and safety stop.
+  </p>
 
-  <!-- projects -->
-  <div class="section">
-    <div class="sec-head">
-      <span class="sec-num">01</span>
-      <span class="sec-title zh">项目</span>
-      <span class="sec-title en">Projects</span>
-    </div>
-
-    <div class="project">
-      <div class="proj-header">
-        <div class="proj-title en">Stewart Platform Motion System</div>*
-        <div class="proj-title-cn zh">Stewart 平台运动系统</div>
-        <div class="proj-dof">6-DOF</div>
-      </div>
-      <div class="proj-lead en">Real-time motion platform — from simulation input to hardware control</div>
-      <div class="proj-lead-cn zh">实时运动平台，覆盖从仿真输入到硬件控制的完整链路</div>
-      <div class="proj-body en">
-        Built a 6-DOF Stewart platform driven by 6 closed-loop stepper motors. The lower controller (STM32) handles CAN communication and IMU acquisition; the upper system (Ubuntu + ROS 2) processes acceleration input from SimHub and runs kinematics computation. Key optimization: high-frequency IK paired with low-frequency FK validation, with adaptive interpolation to reduce MCU and bus load under constrained resources.
-      </div>
-      <div class="proj-body-cn zh">
-        6 个闭环步进电机驱动的六自由度运动平台。STM32 下位机负责 CAN 通信与 IMU 数据采集；Ubuntu + ROS 2 上位机接收 SimHub 加速度信号并完成运动学计算。核心优化：高频 IK 与低频 FK 验证结合的自适应插值策略，在资源受限条件下有效降低 MCU 与总线负载。
-      </div>
-      <div class="proj-result en">Stable real-time operation with realistic acceleration feedback and efficient resource usage.</div>
-      <div class="proj-result-cn zh">稳定实时运行，真实加速度反馈，资源利用高效。</div>
-      <div class="tags">
-        <span class="tag">STM32</span><span class="tag">CAN Bus</span><span class="tag">ROS 2</span>
-        <span class="tag">Inverse Kinematics</span><span class="tag">IMU Fusion</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="proj-header">
-        <div class="proj-title en">Quadruped Robot</div>
-        <div class="proj-title-cn zh">四足机器人</div>
-        <div class="proj-dof">12-DOF</div>
-      </div>
-      <div class="proj-lead en">Simulation + real hardware co-design with layered control architecture</div>
-      <div class="proj-lead-cn zh">仿真与实物协同设计，分层控制架构</div>
-      <div class="proj-body en">
-        12-DOF quadruped robot using ESP32 to drive 12 bus servos. Built a PyBullet simulation environment for synchronized control validation before deploying to hardware. Layered architecture covers hardware abstraction, communication protocol, and gait control. Foot-end force sensing enables contact detection, basic terrain adaptation, and a safety stop when the robot is lifted.
-      </div>
-      <div class="proj-body-cn zh">
-        ESP32 驱动 12 个总线舵机的四足机器人。先在 PyBullet 仿真环境中完成步态验证，再部署至实物。分层架构涵盖硬件抽象层、通信协议层与步态控制层；足端力感应实现接触检测、基本地形适应及抬起安全停止。
-      </div>
-      <div class="proj-result en">Stable walking in simulation; architecture designed for ROS 2 integration.</div>
-      <div class="proj-result-cn zh">仿真行走稳定，架构预留 ROS 2 集成接口。</div>
-      <div class="tags">
-        <span class="tag">ESP32</span><span class="tag">PyBullet</span><span class="tag">Python</span>
-        <span class="tag">Gait Control</span><span class="tag">Sensor Feedback</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="proj-header">
-        <div class="proj-title en">Racing Simulator Hardware System</div>
-        <div class="proj-title-cn zh">赛车模拟器硬件系统</div>
-        <div class="proj-dof">Direct-Drive</div>
-      </div>
-      <div class="proj-lead en">High-torque direct-drive force feedback with unified embedded architecture</div>
-      <div class="proj-lead-cn zh">大扭矩直驱力反馈，统一嵌入式架构</div>
-      <div class="proj-body en">
-        Full racing simulator hardware system: direct-drive steering, pedals, and control interface. Steering uses a 90ST servo with ODrive for high-torque force feedback; pedals combine Hall sensors and load cells for precise analog input. Multiple Raspberry Pi Pico controllers unified via USB HID for plug-and-play interaction — no custom drivers needed.
-      </div>
-      <div class="proj-body-cn zh">
-        完整赛车模拟器硬件系统：直驱转向、踏板与控制接口。转向采用 90ST 伺服 + ODrive 实现大扭矩力反馈；踏板结合霍尔传感器与荷重元提供精准模拟输入。多块 Raspberry Pi Pico 通过 USB HID 统一接入，无需额外驱动，即插即用。
-      </div>
-      <div class="proj-result en">Performance comparable to entry-level commercial simulators.</div>
-      <div class="proj-result-cn zh">性能媲美入门级商业模拟器。</div>
-      <div class="tags">
-        <span class="tag">ODrive</span><span class="tag">Servo Control</span><span class="tag">USB HID</span>
-        <span class="tag">Raspberry Pi Pico</span><span class="tag">Sensor Fusion</span>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- skills -->
-  <div class="section">
-    <div class="sec-head">
-      <span class="sec-num">02</span>
-      <span class="sec-title zh">技能</span>
-      <span class="sec-title en">Skills</span>
-    </div>
-    <table class="skills-table">
-      <tr>
-        <td><span class="zh">嵌入式</span><span class="en">Embedded</span></td>
-        <td>STM32 · ESP32 · Raspberry Pi Pico · Embedded C · FreeRTOS</td>
-      </tr>
-      <tr>
-        <td><span class="zh">通信</span><span class="en">Comms</span></td>
-        <td>CAN · UART · I2C · SPI · USB HID</td>
-      </tr>
-      <tr>
-        <td><span class="zh">控制</span><span class="en">Control</span></td>
-        <td><span class="zh">控制系统 · 运动学 · 步态控制 · IMU 融合 · ODrive</span><span class="en">Control Systems · Kinematics · Gait Control · IMU Fusion · ODrive</span></td>
-      </tr>
-      <tr>
-        <td><span class="zh">软件</span><span class="en">Software</span></td>
-        <td>ROS 2 · PyBullet · Python · Linux</td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- footer -->
-  <div class="foot">
-    <span>Yang Chengfeng</span>
-    <span class="zh">© 2025</span>
-    <span class="en">© 2025</span>
-  </div>
-
+  <p><b>Result:</b> Stable walking in simulation with a scalable architecture.</p>
 </div>
 
-<script>
-function setLang(l) {
-  document.body.className = 'is-' + l;
-  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('.lb').forEach(b => {
-    b.classList.toggle('on', (l === 'zh' && b.textContent === '中文') || (l === 'en' && b.textContent === 'EN'));
-  });
-  try { localStorage.setItem('lang', l); } catch(e) {}
-}
-(function() { setLang(localStorage.getItem('lang') || 'zh'); })();
-</script>
+
+<div class="project">
+  <h3>🏎 Racing Simulator Hardware</h3>
+  
+  <p>
+  Developed a complete simulator hardware system, including direct-drive steering and pedal input.
+  </p>
+
+  <p>
+    <span class="tech">ODrive</span>
+    <span class="tech">USB HID</span>
+    <span class="tech">Raspberry Pi Pico</span>
+    <span class="tech">Sensor Fusion</span>
+  </p>
+
+  <p>
+  Unified multiple embedded modules into a plug-and-play system, handling signal acquisition, processing, 
+  and output across devices.
+  </p>
+
+  <p><b>Result:</b> Performance close to entry-level commercial products.</p>
+</div>
+
+
+<h2>How I Think</h2>
+
+<p>
+I’m interested in building complete systems — not just making things work, 
+but understanding trade-offs between control accuracy, system load, and real-world constraints.
+</p>
+
+
+<h2>Links</h2>
+
+<p>
+<a href="https://github.com/gitcfyang">GitHub</a> ·
+<a href="mailto:yangchengfeng38@gmail.com">Email</a>
+</p>
+
 </body>
 </html>
